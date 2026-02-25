@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="output1"></div>
+    <div id="output2"></div>
+    <div id="output3"></div>
+    <div id="output4"></div>
+    <div id="output5"></div>
+    <div id="output6"></div>
+    <div id="output7"></div>
+    <div id="output8"></div>
+    <div id="output9"></div>
+
+    <script>
+        // 1. Función Tradicional
+        function esPar(numero) {
+            const resultado = numero % 2 === 0 ? "par" : "impar";
+            document.getElementById("output1").innerHTML = `El número ${numero} es ${resultado}.`;
+        }
+
+        // 2. Función Anónima
+        const factorial = function(num) {
+            if (num === 0 || num === 1) return 1;
+            let result = 1;
+            for (let i = 2; i <= num; i++) {
+                result *= i;
+            }
+            document.getElementById("output2").innerHTML = `El factorial de ${num} es ${result}.`;
+            return result;
+        };
+
+        // 3. Arrow Function
+        const cuadrado = (num) => {
+            const result = num * num;
+            document.getElementById("output3").innerHTML = `El cuadrado de ${num} es ${result}.`;
+            return result;
+        };
+
+        // 4. Comparación de Tipos de Funciones
+        function cuadradoTradicional(num) {
+            return num * num;
+        }
+
+        const cuadradoAnonima = function(num) {
+            return num * num;
+        };
+
+        const cuadradoArrow = (num) => num * num;
+
+        function compararCuadrados(num) {
+            const trad = cuadradoTradicional(num);
+            const anon = cuadradoAnonima(num);
+            const arrow = cuadradoArrow(num);
+            document.getElementById("output4").innerHTML = `Tradicional: ${trad}, Anónima: ${anon}, Arrow: ${arrow}.`;
+        }
+
+        // 5. Combinación de Funciones
+        function funcionTradicional(num) {
+            const anon = function(n) {
+                const arrow = (x) => x * 2;
+                return arrow(n);
+            };
+            const result = anon(num);
+            document.getElementById("output5").innerHTML = `Resultado de la combinación: ${result}.`;
+        }
+
+        // Llamadas de ejemplo (estos son los números que elegí para cada función)
+        esPar(4);
+        factorial(5);
+        cuadrado(3);
+        compararCuadrados(4);
+        funcionTradicional(5);
+
+        // Programa de calculadora básica
+        // Definir dos números
+        let num1 = 10;
+        let num2 = 5;
+
+        // 1. Función Tradicional: Determinar si un número es positivo, negativo o cero
+        function checkSign(number) {
+            let sign;
+            if (number > 0) {
+                sign = "positivo";
+            } else if (number < 0) {
+                sign = "negativo";
+            } else {
+                sign = "cero";
+            }
+            document.getElementById("output6").innerHTML = `El número ${number} es ${sign}.`;
+        }
+
+        // 2. Función Anónima: Calcular la suma y la resta de los dos números
+        const calculateSumSub = function(a, b) {
+            const sum = a + b;
+            const sub = a - b;
+            document.getElementById("output7").innerHTML = `Suma: ${sum}, Resta: ${sub}.`;
+        };
+
+        // 3. Arrow Function: Calcular la multiplicación de los dos números
+        const multiply = (a, b) => {
+            const prod = a * b;
+            document.getElementById("output8").innerHTML = `Multiplicación: ${prod}.`;
+        };
+
+        // 4. Función Principal (Tradicional): Llamar a todas las funciones anteriores
+        function mainCalculator() {
+            checkSign(num1);
+            calculateSumSub(num1, num2);
+            multiply(num1, num2);
+            document.getElementById("output9").innerHTML = "Cálculos completados.";
+        }
+
+        // Llamar a la función principal
+        mainCalculator();
+    </script>
+</body>
+</html>
